@@ -1,0 +1,6 @@
+# Project dependencies for the Reverse Engineering tool
+# Add required packages here, e.g.:
+# pefile
+# capstone
+# unicorn
+# ropgadget
