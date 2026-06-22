@@ -3,6 +3,7 @@ from tkinter import filedialog, messagebox
 from tkinter import ttk
 from src.utils.file_info import get_file_details
 from src.analyzers.hash_analyzer import HashAnalyzer
+from src.analyzers.string_extractor import extract_strings
 
 class MainWindow:
     def __init__(self, root):
@@ -120,6 +121,13 @@ class MainWindow:
         res.append("-" * 70)
         res.append(f"{'MD5:':<15} {info['md5']}")
         res.append(f"{'SHA-256:':<15} {info['sha256']}")
+        
+        # Extract and display strings
+        res.append("-" * 70)
+        extracted = extract_strings(file_path)
+        res.append(f"Extracted Strings (First 20 out of {len(extracted)}):")
+        for s in extracted[:20]:
+            res.append(f"  {s}")
         
         self.result_text.insert(tk.END, "\n".join(res))
         self.result_text.configure(state="disabled")
